@@ -75,7 +75,7 @@ So that I can distinguish present tiles from correct and absent tiles without sq
 - [x] [Review][Decision] AC #2 unmet — contrast ratios 2.63:1 / 2.21:1 / 2.07:1 / 3.45:1 all below 4.5:1 WCAG AA — resolved: accepted as inherited baseline (non-regression); palette remediation is a follow-up concern outside this story's token constraints.
 - [x] [Review][Decision] epics.md modified in violation of Task 6 — 151 lines of Epic 7 content added — resolved: accepted as sprint-planning work bundled with this commit.
 - [x] [Review][Patch] Stale inline comment references `·` after glyph swap [e2e/accessibility.spec.ts:98] — fixed: updated to `○`.
-- [x] [Review][Patch] Story spec and sprint change proposal are untracked [_bmad-output/implementation-artifacts/7-3-stronger-present-state-indicator.md, _bmad-output/planning-artifacts/sprint-change-proposal-2026-04-22.md] — fixed: staged via `git add`.
+- [x] [Review][Patch] Story spec and sprint change proposal are untracked [_bmad-output/implementation-artifacts/7-3-stronger-present-state-secondary-indicator.md, _bmad-output/planning-artifacts/sprint-change-proposal-2026-04-22.md] — fixed: staged via `git add`.
 - [x] [Review][Defer] Tests use raw Unicode literals instead of escape sequences — pre-existing pattern (`·`, `✓` have same treatment); low encoding risk in modern tooling [src/components/game/GameTile.test.ts:114, e2e/accessibility.spec.ts:104] — deferred, pre-existing
 - [x] [Review][Defer] E2E presentCount === 0 guard branch not exercised by test — pre-existing test design; narrow scenario [e2e/accessibility.spec.ts:102-105] — deferred, pre-existing
 
@@ -238,7 +238,7 @@ The story's expected-ratio table in Task 3 (`~4.7:1`, `~4.9:1`, `~4.1:1`, `~4.8:
 - `src/components/game/GameTile.test.ts` — modified (present-state indicator test: description + assertion value, lines 110, 114)
 - `e2e/accessibility.spec.ts` — modified (present-tile test: description + assertion value, lines 81, 104)
 - `_bmad-output/planning-artifacts/ux-design-specification.md` — modified (Post-Launch Amendment concrete glyph committed, lines 1014–1018)
-- `_bmad-output/implementation-artifacts/7-3-stronger-present-state-indicator.md` — modified (this story file: task checkboxes, status, Dev Agent Record)
+- `_bmad-output/implementation-artifacts/7-3-stronger-present-state-secondary-indicator.md` — modified (this story file: task checkboxes, status, Dev Agent Record)
 - `_bmad-output/implementation-artifacts/sprint-status.yaml` — modified (story status: ready-for-dev → in-progress → review)
 
 **Unchanged (confirmed not modified):** `src/components/game/GameBoard.vue`, `src/components/game/KeyboardKey.vue`, `src/style.css`, all stores, composables, types, router, `_bmad-output/planning-artifacts/epics.md`.

@@ -113,5 +113,5 @@ development_status:
   epic-7: in-progress
   7-1-post-solve-game-portal-layout: done
   7-2-collapsible-analytics-sections: backlog
-  7-3-stronger-present-state-indicator: done
+  7-3-stronger-present-state-secondary-indicator: done
   epic-7-retrospective: optional
