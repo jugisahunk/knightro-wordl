@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
+import { nextTick, ref, watch } from 'vue'
 import type { GuessResult, TileState } from '@/types/game'
 import { GamePhase } from '@/types/game'
 import GameTile from './GameTile.vue'
 
-const props = withDefaults(defineProps<{
+const props = defineProps<{
   tileStates: GuessResult[]
   guesses: string[]
   currentInput: string
@@ -12,18 +12,7 @@ const props = withDefaults(defineProps<{
   shakingRow: boolean
   gamePhase?: GamePhase
   answerWord?: string
-  collapseToRow?: number | null
-}>(), {
-  collapseToRow: null,
-})
-
-const isCollapsed = computed(() => props.collapseToRow !== null && props.collapseToRow !== undefined)
-const visibleRows = computed(() => {
-  if (isCollapsed.value) {
-    return [props.collapseToRow!]
-  }
-  return [0, 1, 2, 3, 4, 5]
-})
+}>()
 
 const shakeActive = ref(false)
 const announceText = ref('')
@@ -94,11 +83,10 @@ function getTileState(rowIndex: number, colIndex: number): TileState {
   <div
     role="grid"
     aria-label="Myrdl game board"
-    :class="['game-board', { 'game-board--collapsed': isCollapsed }]"
-    :data-testid="isCollapsed ? 'collapsed-board' : undefined"
+    class="game-board"
   >
     <div
-      v-for="rowIndex in visibleRows"
+      v-for="rowIndex in [0, 1, 2, 3, 4, 5]"
       :key="rowIndex"
       role="row"
       :class="{ 'row-shaking': shakeActive && rowIndex === activeRow }"
@@ -122,11 +110,6 @@ function getTileState(rowIndex: number, colIndex: number): TileState {
   display: grid;
   grid-template-rows: repeat(6, 62px);
   gap: 5px;
-  transition: grid-template-rows 500ms ease;
-}
-
-.game-board--collapsed {
-  grid-template-rows: 62px;
 }
 
 .board-row {

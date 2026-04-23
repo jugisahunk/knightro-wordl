@@ -7,6 +7,7 @@ inputDocuments: ["_bmad-output/planning/prd.md"]
 
 **Author:** Lord Farquaad
 **Date:** 2026-03-18
+**Last amendment:** 2026-04-22 — see "Post-Launch Amendments" section at end
 
 ---
 
@@ -988,3 +989,30 @@ Tailwind `sm` breakpoint (640px) used only for minor spacing adjustments if need
   .row-shake { animation: none; border-color: var(--text-secondary); }
 }
 ```
+
+---
+
+## Post-Launch Amendments
+
+This section captures UX amendments made after initial launch. These supersede any conflicting guidance above.
+
+### 2026-04-22 — Sprint Change Proposal (Stories 7.1–7.3)
+
+Driven by multi-day dogfooding feedback. See [sprint-change-proposal-2026-04-22.md](sprint-change-proposal-2026-04-22.md) for full rationale.
+
+**Post-solve desktop layout (supersedes Story 6.6, refines original Procession model):**
+
+On desktop viewports (≥ 1024px), the post-solve view is a centered "game portal" three-column layout: **funnel chart (left) — full 6-row guess grid (center) — etymology card (right)**. The funnel and etymology hug the grid's edges so all three elements feel anchored to each other, not pinned to the viewport.
+
+- The grid is **not** collapsed to the winning row (reverses the Story 6.6 collapse behavior). The full guess history is the emotional anchor of the post-solve — keeping it visible makes the finale feel like a portrait of the work just done.
+- On narrow viewports (< 1024px) the layout falls back to the vertical stacked arrangement: grid, funnel, etymology (unchanged from Story 6.6 fallback).
+
+**Analytics view navigation (new in Story 7.2):**
+
+The aggregated analytics view (Funnel History, Starting Word Effectiveness, Past Puzzle Browser) is presented as three collapsible disclosures. Default open state: Funnel History expanded; Starting Word and Past Puzzles collapsed. Matches the myNoise/Miro "peripheral access" inspiration — show depth on demand. Collapse state is ephemeral (not persisted across sessions).
+
+**Present-state secondary indicator (supersedes Story 6.5):**
+
+The color-independent indicator for tiles in the "present / wrong position" state is a **hollow circle `○` (U+25CB)** — committed in Story 7.3. The single middle-dot `·` originally shipped in Story 6.5 proved too faint at typical viewing distances; the hollow circle matches the ✓ (correct) indicator's visual weight at the shared 0.5rem / 700-weight `.tile-indicator` treatment and preserves the existing `#fff` indicator color and tile backgrounds (no new tokens introduced). Contrast ratios of the `#fff` glyph against the yellow/amber present-tile backgrounds are shared with the ✓ correct indicator and unchanged by the shape swap — see Story 7.3 Completion Notes for measured values and the palette-level follow-up they flag.
+
+The "Feedback Patterns" table above (lines 775–784) describes feedback events at the tile level (fill, shake, flip, dim) and does not reference the specific glyph — no change required there for this amendment.

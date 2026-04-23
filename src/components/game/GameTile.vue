@@ -74,7 +74,7 @@ onUnmounted(() => {
       class="tile-indicator"
       data-testid="tile-indicator"
       aria-hidden="true"
-    >{{ displayState === 'correct' ? '✓' : '·' }}</span>
+    >{{ displayState === 'correct' ? '✓' : '○' }}</span>
   </div>
 </template>
 

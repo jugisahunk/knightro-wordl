@@ -60,7 +60,7 @@ test.describe('desktop post-solve layout', () => {
     await expect(page.getByTestId('post-solve-horizontal')).toBeVisible({ timeout: 3000 })
   })
 
-  test('collapsed board shows only 1 row on desktop post-solve', async ({ page }) => {
+  test('full board shows 6 rows on desktop post-solve', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/')
     await page.waitForLoadState('domcontentloaded')
@@ -71,29 +71,12 @@ test.describe('desktop post-solve layout', () => {
     }
     await page.keyboard.press('Enter')
 
-    await expect(page.getByTestId('collapsed-board')).toBeVisible({ timeout: 3000 })
-    const rows = page.getByTestId('collapsed-board').locator('[role="row"]')
-    await expect(rows).toHaveCount(1)
+    await expect(page.getByTestId('post-solve-board')).toBeVisible({ timeout: 3000 })
+    const rows = page.getByTestId('post-solve-board').locator('[role="row"]')
+    await expect(rows).toHaveCount(6)
   })
 
-  test('collapsed board row displays the winning word letters', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 })
-    await page.goto('/')
-    await page.waitForLoadState('domcontentloaded')
-
-    const answer = getTodayAnswer()
-    for (const key of answer.split('')) {
-      await page.keyboard.press(key)
-    }
-    await page.keyboard.press('Enter')
-
-    await expect(page.getByTestId('collapsed-board')).toBeVisible({ timeout: 3000 })
-    const tiles = page.getByTestId('collapsed-board').locator('.tile-letter')
-    const letters = await tiles.allTextContents()
-    expect(letters.join('')).toBe(answer.toUpperCase())
-  })
-
-  test('three-column layout has three child areas', async ({ page }) => {
+  test('three-column layout has funnel, full board, and etymology', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 })
     await page.goto('/')
     await page.waitForLoadState('domcontentloaded')
@@ -105,9 +88,8 @@ test.describe('desktop post-solve layout', () => {
     await page.keyboard.press('Enter')
 
     await expect(page.getByTestId('post-solve-horizontal')).toBeVisible({ timeout: 3000 })
-    // Should have funnel chart, collapsed board, and eventually etymology
     await expect(page.locator('[data-testid="post-solve-horizontal"] .funnel-chart')).toBeVisible()
-    await expect(page.getByTestId('collapsed-board')).toBeVisible()
+    await expect(page.getByTestId('post-solve-board')).toBeVisible()
   })
 })
 

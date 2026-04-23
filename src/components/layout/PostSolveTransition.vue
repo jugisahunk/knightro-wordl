@@ -57,17 +57,14 @@ const isSolved = computed(() => gameStore.gamePhase === GamePhase.WON)
 }
 
 .post-solve-horizontal {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: start;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
   gap: 24px;
   max-height: 100dvh;
   overflow-y: auto;
   padding: 16px;
-}
-
-.post-solve-horizontal :deep(.etymology-card) {
-  max-width: none;
 }
 
 .funnel-enter-active {

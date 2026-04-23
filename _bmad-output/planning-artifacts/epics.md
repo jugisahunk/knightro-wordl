@@ -194,6 +194,14 @@ Lord Farquaad can review his technique fingerprint — aggregated funnel history
 
 **FRs covered:** FR28, FR29, FR30, FR31
 
+### Epic 7: Post-Launch Layout and Accessibility Refinements
+
+Added 2026-04-22 via Sprint Change Proposal. Dogfooding feedback after multi-day use surfaced three refinements to already-shipped UI: restore the full guess grid in the post-solve view (replacing Story 6.6's collapse-to-winning-row behavior) and flank it with funnel and etymology as a unified "game portal"; make the analytics view's three sections collapsible for focused navigation; and replace Story 6.5's faint `·` present-state indicator with a stronger, glanceable shape.
+
+**FRs covered:** None new. Refines presentation of FR9–FR13 (post-solve), FR29–FR31 (analytics), and preserves NFR7/NFR8 (WCAG AA contrast) for the updated accessibility indicator.
+
+**UX-DRs covered:** Supersedes Story 6.6 post-solve layout; supersedes Story 6.5 present-state indicator choice.
+
 ---
 
 ## Epic 1: Foundation and Verified Game Engine — Stories
@@ -1237,3 +1245,140 @@ So that the app appearance matches my environment and is comfortable to use.
 **Given** the player has selected "system" theme
 **When** the OS theme changes (e.g. from dark to light)
 **Then** the app responds in real time without requiring a page refresh
+
+---
+
+## Epic 7: Post-Launch Layout and Accessibility Refinements — Stories
+
+Added 2026-04-22 via [sprint-change-proposal-2026-04-22.md](sprint-change-proposal-2026-04-22.md). Three polish stories addressing dogfooding feedback from multi-day use. See the proposal for full rationale, impact analysis, and recommended dev sequence (7.3 → 7.1 → 7.2).
+
+### Story 7.1: Post-Solve Game Portal Layout
+
+As a player,
+I want the full guess grid, funnel, and etymology card to remain visible together as a "game portal" after solving,
+So that the post-solve view feels like a unified, visually balanced finale rather than having elements disappear or shift to the edges.
+
+**Supersedes:** Story 6.6 AC clauses mandating board collapse to winning row post-solve.
+
+**Acceptance Criteria:**
+
+**Given** a completed puzzle on a desktop viewport (>= 1024px wide)
+**When** the post-solve transition completes
+**Then** the full 6-row guess grid remains visible in its gameplay form (not collapsed)
+**And** the funnel chart hugs the left edge of the grid
+**And** the etymology card hugs the right edge of the grid
+**And** the three elements form a centered, visually balanced "portal" with consistent vertical alignment
+
+**Given** the flanking layout on desktop
+**When** the window is resized or zoomed
+**Then** the funnel, grid, and etymology remain hugged against the grid (no orphaned gaps pinned to viewport edges)
+
+**Given** a completed puzzle on a narrow viewport (< 1024px)
+**When** the post-solve transition completes
+**Then** the layout falls back to the current vertical stacked arrangement (grid, funnel, etymology)
+
+**Given** the post-solve desktop layout
+**When** `prefers-reduced-motion` is set to reduce
+**Then** no additional animation is introduced by this story beyond what Story 6.6 already defined
+
+**Files expected to change:**
+
+- `src/views/GameView.vue` — stop computing `collapseToRow` post-solve
+- `src/components/game/GameBoard.vue` — retain `collapseToRow` prop if used elsewhere; otherwise remove
+- `src/components/layout/PostSolveTransition.vue` — adjust grid/align so funnel and etymology flank the full grid without outer gap
+
+---
+
+### Story 7.2: Collapsible Analytics Sections
+
+As a player reviewing my stats,
+I want the Funnel History, Starting Word Effectiveness, and Past Puzzle Browser sections to be collapsible,
+So that I can scan the analytics view quickly and focus on one section at a time without scrolling past everything.
+
+**Acceptance Criteria:**
+
+**Given** the analytics view
+**When** the page first loads
+**Then** each of the three sections (Funnel History, Starting Word, Past Puzzles) is rendered as a collapsible disclosure with a clear header showing the section title and a collapse/expand affordance
+
+**Given** a section is collapsed
+**When** the player clicks or activates the section header
+**Then** the section expands to reveal its content
+**And** the expand/collapse affordance reflects the new state (e.g. rotated chevron)
+
+**Given** a section is expanded
+**When** the player clicks or activates the header again
+**Then** the section collapses and its content is hidden (not unmounted — state is preserved)
+
+**Given** any collapsible section
+**When** the player navigates by keyboard (Tab to header, Enter/Space to toggle)
+**Then** the section toggles without mouse input
+**And** focus ring follows `focus-visible` conventions already used in the app
+**And** `aria-expanded` reflects current state; header uses semantic `<button>` or equivalent
+
+**Given** the initial collapsed/expanded defaults
+**When** the page loads
+**Then** defaults are: Funnel History **expanded**, Starting Word **collapsed**, Past Puzzles **collapsed**
+(rationale: Funnel History is the primary technique-fingerprint view per PRD Journey 4; others are exploratory)
+
+**Given** collapse state
+**When** the player navigates away and returns
+**Then** collapse state is ephemeral (not persisted to localStorage) — analytics view always opens with defaults
+
+**Given** `prefers-reduced-motion` is set to reduce
+**When** a section is toggled
+**Then** expand/collapse happens instantly (no height animation)
+
+**Files expected to change:**
+
+- `src/views/AnalyticsView.vue` — wrap each of the three section components in a `<CollapsibleSection>` with title + defaultOpen prop
+- **New:** `src/components/layout/CollapsibleSection.vue` — reusable disclosure primitive (header button, chevron, aria-expanded, content slot)
+- `src/components/analytics/FunnelHistorySection.vue`, `StartingWordSection.vue`, `PastPuzzleSection.vue` — existing h2/h3 heading may move into the CollapsibleSection header; internals unchanged
+
+---
+
+### Story 7.3: Stronger Present-State Secondary Indicator
+
+As a colorblind or low-vision player,
+I want the "present but wrong position" tile indicator to be clearly visible at a glance,
+So that I can distinguish present tiles from correct and absent tiles without squinting or relying on color.
+
+**Supersedes:** Story 6.5 AC clause specifying "dot for present".
+
+**Acceptance Criteria:**
+
+**Given** a tile in the "present" (wrong position) state
+**When** the tile has revealed its feedback
+**Then** a clearly visible secondary indicator is rendered on the tile
+**And** the indicator is visually distinct from both the "correct" indicator (checkmark ✓) and the "absent" state (no indicator)
+**And** the indicator is at least as visually prominent as the ✓ checkmark used for correct tiles (comparable stroke weight / visual area)
+
+**Given** the updated present-state indicator
+**When** viewed in both standard and deuteranopia palettes
+**Then** the indicator meets WCAG AA contrast (4.5:1 minimum) against its tile background (preserves NFR7/NFR8)
+
+**Given** the indicator at typical desktop viewing distances (arm's length on a laptop)
+**When** the tile is scanned peripherally (not focused directly)
+**Then** the present-state indicator is recognizable without needing to lean in or squint
+
+**Given** the tile's accessibility affordances
+**When** a screen reader reads the tile
+**Then** `aria-label="[letter], present"` is preserved (no regression from Story 6.5)
+
+**Given** `prefers-reduced-motion` is set to reduce
+**When** the tile reveals
+**Then** the new indicator appears instantly with the state change (no new animation introduced)
+
+**Recommended candidates** (dev picks whichever reads best; order of preference):
+
+1. **Hollow circle ○** (U+25CB) — strong shape, clearly distinct from ✓, no color dependency
+2. **Open diamond ◇** (U+25C7) — angular, distinct
+3. **Half-circle / dot pair** — stronger than a single middle dot
+
+Dev should prototype 1–2 candidates against ✓ tiles at real render size, in both palettes, before committing.
+
+**Files expected to change:**
+
+- `src/components/game/GameTile.vue` (present-state indicator character around line 77) — replace `'·'` with chosen indicator character
+- `src/components/game/GameTile.vue` `.tile-indicator` CSS — tune font-size/stroke if needed to match ✓ visual weight
+- UX spec — note new indicator choice in consistency patterns → feedback section

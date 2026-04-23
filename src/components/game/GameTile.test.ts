@@ -107,11 +107,11 @@ describe('GameTile', () => {
       expect(indicator.attributes('aria-hidden')).toBe('true')
     })
 
-    it('present state renders indicator with · content and aria-hidden', () => {
+    it('present state renders indicator with ○ content and aria-hidden', () => {
       const tile = mount(GameTile, { props: { letter: 'e', state: 'present', revealIndex: 0 } })
       const indicator = tile.find('[data-testid="tile-indicator"]')
       expect(indicator.exists()).toBe(true)
-      expect(indicator.text()).toBe('·')
+      expect(indicator.text()).toBe('○')
       expect(indicator.attributes('aria-hidden')).toBe('true')
     })
 

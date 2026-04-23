@@ -78,7 +78,7 @@ test.describe('accessibility — secondary tile indicators', () => {
     expect(texts.every((t) => t === '✓')).toBe(true)
   })
 
-  test('present tiles display · indicator and absent tiles have no indicator', async ({ page }) => {
+  test('present tiles display ○ indicator and absent tiles have no indicator', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/')
     await page.waitForLoadState('networkidle')
@@ -95,13 +95,13 @@ test.describe('accessibility — secondary tile indicators', () => {
     const absentIndicators = firstRow.locator('.tile-state-absent [data-testid="tile-indicator"]')
     await expect(absentIndicators).toHaveCount(0)
 
-    // Any present tile that exists must have · indicator
+    // Any present tile that exists must have ○ indicator
     const presentIndicators = firstRow.locator('.tile-state-present [data-testid="tile-indicator"]')
     const presentCount = await firstRow.locator('.tile-state-present').count()
     await expect(presentIndicators).toHaveCount(presentCount)
     if (presentCount > 0) {
       const texts = await presentIndicators.allTextContents()
-      expect(texts.every((t) => t === '·')).toBe(true)
+      expect(texts.every((t) => t === '○')).toBe(true)
     }
 
     // Any correct tile that exists must have ✓ indicator

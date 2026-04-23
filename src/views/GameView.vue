@@ -54,11 +54,6 @@ const isDesktopPostSolve = computed(() =>
   isDesktop.value && (postSolve.showFunnel.value || postSolve.showEtymology.value),
 )
 
-const collapseToRow = computed(() => {
-  if (!isDesktopPostSolve.value) return null
-  return Math.max(0, store.activeRow - 1)
-})
-
 function getTodayLocal(): string {
   const d = new Date()
   const year = d.getFullYear()
@@ -163,7 +158,7 @@ onUnmounted(() => {
       :horizontal="isDesktopPostSolve"
     >
       <template v-if="isDesktopPostSolve" #center>
-        <div class="board-area-collapsed">
+        <div class="board-area-portal" data-testid="post-solve-board">
           <GameBoard
             :tile-states="store.boardState.tileStates"
             :guesses="store.boardState.guesses"
@@ -172,7 +167,6 @@ onUnmounted(() => {
             :shaking-row="false"
             :game-phase="store.gamePhase"
             :answer-word="store.answerWord"
-            :collapse-to-row="collapseToRow"
           />
           <p
             v-show="store.gamePhase === GamePhase.LOST"
@@ -252,7 +246,7 @@ onUnmounted(() => {
   padding-top: 10vh;
 }
 
-.board-area-collapsed {
+.board-area-portal {
   display: flex;
   flex-direction: column;
   align-items: center;
