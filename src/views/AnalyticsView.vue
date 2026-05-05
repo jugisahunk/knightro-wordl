@@ -5,6 +5,7 @@ import { useAnalyticsData } from '@/composables/useAnalyticsData'
 import FunnelHistorySection from '@/components/analytics/FunnelHistorySection.vue'
 import StartingWordSection from '@/components/analytics/StartingWordSection.vue'
 import PastPuzzleSection from '@/components/analytics/PastPuzzleSection.vue'
+import CollapsibleSection from '@/components/layout/CollapsibleSection.vue'
 
 const router = useRouter()
 const { getAllGameRecords } = useAnalyticsData()
@@ -27,9 +28,15 @@ const records = ref(getAllGameRecords())
 
     <section class="analytics-content" data-testid="analytics-content">
       <p v-if="records.length > 0" class="record-count" data-testid="record-count">{{ records.length }} game{{ records.length === 1 ? '' : 's' }} played</p>
-      <FunnelHistorySection :records="records" />
-      <StartingWordSection :records="records" />
-      <PastPuzzleSection :records="records" />
+      <CollapsibleSection title="Funnel History">
+        <FunnelHistorySection :records="records" />
+      </CollapsibleSection>
+      <CollapsibleSection title="Starting Word" :defaultOpen="false">
+        <StartingWordSection :records="records" />
+      </CollapsibleSection>
+      <CollapsibleSection title="Past Puzzles" :defaultOpen="false">
+        <PastPuzzleSection :records="records" />
+      </CollapsibleSection>
     </section>
   </main>
 </template>

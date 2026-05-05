@@ -22,8 +22,6 @@ function resultLabel(record: DailyGameRecord): string {
 
 <template>
   <section role="region" aria-label="Funnel History" class="funnel-history" data-testid="funnel-history">
-    <h2 class="section-heading">Funnel History</h2>
-
     <p v-if="records.length === 0" role="status" class="empty-message" data-testid="funnel-empty">
       Play your first puzzle to start building your history.
     </p>
@@ -58,14 +56,6 @@ function resultLabel(record: DailyGameRecord): string {
 <style scoped>
 .funnel-history {
   margin-top: 16px;
-}
-
-.section-heading {
-  font-family: 'Inter', sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  margin: 0 0 12px;
 }
 
 .empty-message {

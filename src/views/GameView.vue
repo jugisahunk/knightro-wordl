@@ -230,8 +230,12 @@ onUnmounted(() => {
 
 .corner-reserved {
   position: fixed;
-  top: 16px;
-  right: 16px;
+  top: 32px;
+  right: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   min-width: max-content;
   min-height: max-content;
   z-index: 50;
@@ -274,7 +278,6 @@ onUnmounted(() => {
   color: var(--color-text-secondary);
   padding: 2px 4px;
   line-height: 1;
-  margin-left: 4px;
 }
 
 .music-toggle:hover {
@@ -294,7 +297,6 @@ onUnmounted(() => {
   color: var(--color-text-secondary);
   padding: 2px 4px;
   line-height: 1;
-  margin-left: 4px;
   display: inline-flex;
   align-items: center;
 }
@@ -317,7 +319,6 @@ onUnmounted(() => {
   color: var(--color-text-secondary);
   padding: 2px 4px;
   line-height: 1;
-  margin-left: 4px;
 }
 
 .settings-trigger:hover {

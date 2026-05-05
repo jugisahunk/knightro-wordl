@@ -72,9 +72,61 @@ test.describe('analytics view', () => {
     await expect(page.getByTestId('funnel-more-data')).toContainText('Play more puzzles to see trends over time.')
   })
 
+  // === Collapsible defaults (Story 7.2) ===
+
+  test('Funnel History section is expanded by default', async ({ page }) => {
+    await page.goto('/analytics')
+    await page.waitForLoadState('networkidle')
+    const header = page.getByTestId('collapsible-header-funnel-history')
+    await expect(header).toBeVisible()
+    await expect(header).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.getByTestId('funnel-history')).toBeVisible()
+  })
+
+  test('Starting Word section is collapsed by default', async ({ page }) => {
+    await page.goto('/analytics')
+    await page.waitForLoadState('networkidle')
+    const header = page.getByTestId('collapsible-header-starting-word')
+    await expect(header).toBeVisible()
+    await expect(header).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.getByTestId('starting-word-section')).not.toBeVisible()
+  })
+
+  test('Past Puzzles section is collapsed by default', async ({ page }) => {
+    await page.goto('/analytics')
+    await page.waitForLoadState('networkidle')
+    const header = page.getByTestId('collapsible-header-past-puzzles')
+    await expect(header).toBeVisible()
+    await expect(header).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.getByTestId('past-puzzles-section')).not.toBeVisible()
+  })
+
+  test('keyboard expand Starting Word via Enter key', async ({ page }) => {
+    await page.goto('/analytics')
+    await page.waitForLoadState('networkidle')
+    const header = page.getByTestId('collapsible-header-starting-word')
+    await header.focus()
+    await header.press('Enter')
+    await expect(header).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.getByTestId('starting-word-section')).toBeVisible()
+  })
+
+  test('keyboard expand Starting Word via Space key', async ({ page }) => {
+    await page.goto('/analytics')
+    await page.waitForLoadState('networkidle')
+    const header = page.getByTestId('collapsible-header-starting-word')
+    await header.focus()
+    await header.press('Space')
+    await expect(header).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.getByTestId('starting-word-section')).toBeVisible()
+  })
+
+  // === Starting Word stats ===
+
   test('shows starting word empty state when no records seeded', async ({ page }) => {
     await page.goto('/analytics')
     await page.waitForLoadState('networkidle')
+    await page.getByTestId('collapsible-header-starting-word').click()
     await expect(page.getByTestId('starting-word-empty')).toBeVisible()
     await expect(page.getByTestId('starting-word-empty')).toContainText(
       'Play 5 more puzzles to unlock starting word insights.',
@@ -93,6 +145,7 @@ test.describe('analytics view', () => {
     })
     await page.goto('/analytics')
     await page.waitForLoadState('networkidle')
+    await page.getByTestId('collapsible-header-starting-word').click()
     await expect(page.getByTestId('starting-word-empty')).toBeVisible()
     await expect(page.getByTestId('starting-word-empty')).toContainText(
       'Play 2 more puzzles to unlock starting word insights.',
@@ -116,6 +169,7 @@ test.describe('analytics view', () => {
     })
     await page.goto('/analytics')
     await page.waitForLoadState('networkidle')
+    await page.getByTestId('collapsible-header-starting-word').click()
     await expect(page.getByTestId('starting-word-average')).toBeVisible()
     await expect(page.getByTestId('starting-word-average')).toHaveText('60')
   })
@@ -136,6 +190,7 @@ test.describe('analytics view', () => {
     })
     await page.goto('/analytics')
     await page.waitForLoadState('networkidle')
+    await page.getByTestId('collapsible-header-starting-word').click()
     await expect(page.getByTestId('starting-word-opener')).toBeVisible()
     await expect(page.getByTestId('starting-word-opener')).toHaveText('CRANE')
     await expect(page.getByTestId('starting-word-opener-count')).toContainText('5 of 5 games')
@@ -146,6 +201,7 @@ test.describe('analytics view', () => {
   test('shows past puzzles empty state when no records seeded', async ({ page }) => {
     await page.goto('/analytics')
     await page.waitForLoadState('networkidle')
+    await page.getByTestId('collapsible-header-past-puzzles').click()
     await expect(page.getByTestId('past-puzzles-empty')).toBeVisible()
     await expect(page.getByTestId('past-puzzles-empty')).toContainText(
       'Play your first puzzle to start browsing your history.',
@@ -170,6 +226,7 @@ test.describe('analytics view', () => {
     })
     await page.goto('/analytics')
     await page.waitForLoadState('networkidle')
+    await page.getByTestId('collapsible-header-past-puzzles').click()
     const cards = page.getByTestId('past-puzzle-card')
     await expect(cards).toHaveCount(3)
     // Reverse chronological: latest first
@@ -191,6 +248,7 @@ test.describe('analytics view', () => {
     })
     await page.goto('/analytics')
     await page.waitForLoadState('networkidle')
+    await page.getByTestId('collapsible-header-past-puzzles').click()
     const cards = page.getByTestId('past-puzzle-card')
     // Reverse order: Mar 19 first (failed), Mar 18 second (solved)
     const answers = await cards.getByTestId('past-puzzle-answer').allTextContents()
@@ -210,6 +268,7 @@ test.describe('analytics view', () => {
     })
     await page.goto('/analytics')
     await page.waitForLoadState('networkidle')
+    await page.getByTestId('collapsible-header-past-puzzles').click()
     await page.getByTestId('past-puzzle-card').click()
     await expect(page.getByTestId('past-puzzle-detail')).toBeVisible()
     await expect(page.getByTestId('past-puzzle-detail-board')).toBeVisible()
@@ -231,6 +290,7 @@ test.describe('analytics view', () => {
     })
     await page.goto('/analytics')
     await page.waitForLoadState('networkidle')
+    await page.getByTestId('collapsible-header-past-puzzles').click()
     await page.getByTestId('past-puzzle-card').click()
     await expect(page.getByTestId('past-puzzle-etymology')).toBeVisible()
     // "CAPUT" has etymology data

@@ -17,7 +17,7 @@ export function usePostSolveTransition() {
 
   const boardDimmed = computed(() => phase.value !== 'idle' && phase.value !== 'dismissed')
   const showFunnel = computed(() => phase.value === 'funnel' || phase.value === 'etymology')
-  const showEtymology = computed(() => phase.value === 'etymology')
+  const showEtymology = computed(() => phase.value === 'funnel' || phase.value === 'etymology')
   const isActive = computed(() => phase.value !== 'idle' && phase.value !== 'dismissed')
 
   function startAutoAdvanceTimer(): void {

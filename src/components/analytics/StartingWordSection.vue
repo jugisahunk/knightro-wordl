@@ -22,8 +22,6 @@ const gamesNeeded = computed(() => {
     class="starting-word"
     data-testid="starting-word-section"
   >
-    <h2 class="section-heading">Starting Word</h2>
-
     <p
       v-if="!stats"
       role="status"
@@ -51,14 +49,6 @@ const gamesNeeded = computed(() => {
 <style scoped>
 .starting-word {
   margin-top: 16px;
-}
-
-.section-heading {
-  font-family: 'Inter', sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  margin: 0 0 12px;
 }
 
 .empty-message {

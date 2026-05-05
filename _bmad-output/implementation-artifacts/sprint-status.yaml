@@ -36,7 +36,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 
 generated: 2026-03-19
-last_updated: 2026-04-23 (story 7.1 done)
+last_updated: 2026-04-27 (story 7.2 done)
 project: knightro-wordle
 # story 2.2 review complete
 # story 2.3 created
@@ -112,6 +112,6 @@ development_status:
   # Recommended dev sequence: 7.3 -> 7.1 -> 7.2
   epic-7: in-progress
   7-1-post-solve-game-portal-layout: done
-  7-2-collapsible-analytics-sections: backlog
+  7-2-collapsible-analytics-sections: done
   7-3-stronger-present-state-secondary-indicator: done
   epic-7-retrospective: optional

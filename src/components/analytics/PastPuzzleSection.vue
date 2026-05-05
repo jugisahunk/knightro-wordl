@@ -89,8 +89,6 @@ const selectedEtymology = computed(() => {
     class="past-puzzles"
     data-testid="past-puzzles-section"
   >
-    <h2 class="section-heading">Past Puzzles</h2>
-
     <p
       v-if="records.length === 0"
       role="status"
@@ -182,14 +180,6 @@ const selectedEtymology = computed(() => {
 <style scoped>
 .past-puzzles {
   margin-top: 16px;
-}
-
-.section-heading {
-  font-family: 'Inter', sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-text-primary);
-  margin: 0 0 12px;
 }
 
 .empty-message {
